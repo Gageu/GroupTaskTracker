@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 9% 96%;
+    --foreground: 195 26% 18%;
+    --card: 60 14% 98%;
+    --card-foreground: 195 26% 18%;
+    --popover: 60 14% 98%;
+    --popover-foreground: 195 26% 18%;
+    --primary: 195 35% 17%;
+    --primary-foreground: 60 14% 98%;
+    --secondary: 45 10% 91%;
+    --secondary-foreground: 195 26% 18%;
+    --muted: 45 10% 91%;
+    --muted-foreground: 195 9% 38%;
+    --accent: 12 63% 57%;
+    --accent-foreground: 60 14% 98%;
+    --destructive: 4 65% 48%;
+    --destructive-foreground: 60 14% 98%;
+    --border: 60 7% 83%;
+    --input: 60 7% 83%;
+    --ring: 12 63% 57%;
+    --radius: 0.5rem;
+  }
+
+  * { box-sizing: border-box; border-color: hsl(var(--border)); }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Manrope Variable', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  button, input, select { font: inherit; }
+  button, a, select { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  ::selection { background: #ecc7b9; color: #20333a; }
+  :focus-visible { outline: 3px solid #d7684c; outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

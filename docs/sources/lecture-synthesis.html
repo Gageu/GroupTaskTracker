@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CptS 484 Software Requirements — Cross-Referenced Lecture Summary (Lectures 2–12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&display=swap" rel="stylesheet">
+<style>
+/* Tier 4 Utilitarian · Technical & Course Synthesis · Split/Metric Hero · Course Map -> Foundations -> Elicitation/Scoping -> Modeling -> Management -> Cross-Ref Audit -> References · Google Sans Flex + Google Sans Code · Neutral White (#FFFFFF) + Cobalt (#1D4ED8 / #2563EB) · 0px radius · Hero Metric Strip · Open Tables + Inline SVG Charts */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #111214;
+  --ink2: #2E3136;
+  --mute: #50555C;
+  --hair: #DADDE1;
+  --accent: #2563EB;
+  --accent-text: #1D4ED8;
+  --accent-2: #0F766E;
+  --accent-2-text: #115E59;
+  --tint: #F8FAFC;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  font-variation-settings: "wdth" 100;
+}
+
+.page {
+  padding: 68px clamp(24px, 10.4vw, 112px) 92px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.span-12 { grid-column: 1 / -1; }
+.span-8 { grid-column: span 8; }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-4 { grid-column: span 4; }
+
+@media (max-width: 900px) {
+  .span-8, .span-7, .span-5, .span-4 {
+    grid-column: 1 / -1;
+  }
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(36px, 4.2vw, 52px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.deck {
+  margin: 0 0 28px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 64ch;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+.sec {
+  margin-top: 69px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 32px;
+}
+
+@media (max-width: 700px) {
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.metric-val {
+  font-size: clamp(40px, 4.5vw, 60px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-lbl {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+
+/* Open tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+th {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mute);
+  padding: 10px 14px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+.num {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* Lecture entries */
+.lecture-block {
+  padding: 24px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.lecture-block:first-of-type {
+  border-top: none;
+  padding-top: 8px;
+}
+
+.lecture-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lecture-files {
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+.lecture-files a {
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.two-col-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 12px;
+}
+
+@media (max-width: 820px) {
+  .two-col-detail {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.detail-col h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+ul, ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+  color: var(--ink2);
+}
+
+.diff-note {
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: var(--tint);
+  border-left: 3px solid var(--accent);
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+
+.diff-note strong {
+  color: var(--ink);
+}
+
+/* Figures & SVG */
+figure {
+  margin: 28px 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Pull quote */
+.pull-quote {
+  margin: 40px 0;
+  padding: 20px 0 20px 24px;
+  border-left: 3px solid var(--accent);
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 52ch;
+}
+
+.pull-cite {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+/* Sources list */
+.ref-list {
+  columns: 2;
+  column-gap: 36px;
+  padding-left: 22px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 820px) {
+  .ref-list {
+    columns: 1;
+  }
+}
+
+.ref-list li {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+
+code {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="grid-12">
+    <div class="span-12">
+      <h1>Eleven CptS 484 lectures trace requirements from business goals to baselined change control</h1>
+      <p class="deck">Cross-referenced synthesis of all slide decks and spoken transcripts in the CptS 484 Software Requirements Drive folder (Instructor: Bolong Zeng). Note: the <code>Lectures</code> folder contains 11 subfolders (<code>Lecture_2</code> through <code>Lecture_12</code>); <code>Lecture_1</code> is not present.</p>
+    </div>
+  </header>
+
+  <section class="hero-metrics" aria-label="Course material coverage">
+    <div>
+      <div class="metric-val">11</div>
+      <div class="metric-lbl">Lecture folders analyzed (Lectures 2–12; Lecture 1 absent from folder)</div>
+    </div>
+    <div>
+      <div class="metric-val">35</div>
+      <div class="metric-lbl">Drive files cross-referenced (15 slide PDFs and 20 spoken transcripts)</div>
+    </div>
+    <div>
+      <div class="metric-val">200:1</div>
+      <div class="metric-lbl">Max maintenance-to-requirements defect cost ratio cited in Lecture 2</div>
+    </div>
+  </section>
+
+  <section class="measure">
+    <p>Across the semester, the slides serve as a structural scaffold—holding exact textbook page citations (<code>[WB]</code> Wiegers &amp; Beatty, <code>[LK]</code>, and <code>[Ross77]</code>), formal notation syntax, and external URLs—while the spoken transcripts supply the causal reasoning, industry failure stories, and explicit Phase I/II project expectations. Reading either in isolation misses critical exam and deliverable context: slides omit the grading nuances and "why" behind frameworks, whereas transcripts occasionally paraphrase citations or skip dense reference tables.</p>
+  </section>
+
+  <figure>
+    <div class="fig-title">Requirements errors drive up to 80% of project defects and escalate sharply if caught late</div>
+    <svg viewBox="0 0 860 230" role="img" aria-label="Horizontal bar chart comparing empirical requirements error rates across Bell Labs/IBM, UK HSE, US Air Force, and ASICs">
+      <line x1="250" y1="20" x2="250" y2="185" stroke="#DADDE1" stroke-width="1"/>
+      <line x1="395" y1="20" x2="395" y2="185" stroke="#DADDE1" stroke-width="1"/>
+      <line x1="540" y1="20" x2="540" y2="185" stroke="#DADDE1" stroke-width="1"/>
+      <line x1="685" y1="20" x2="685" y2="185" stroke="#DADDE1" stroke-width="1"/>
+      <line x1="830" y1="20" x2="830" y2="185" stroke="#DADDE1" stroke-width="1"/>
+
+      <text x="250" y="205" fill="#50555C" font-family="Google Sans Code, monospace" font-size="12" text-anchor="middle">0%</text>
+      <text x="395" y="205" fill="#50555C" font-family="Google Sans Code, monospace" font-size="12" text-anchor="middle">25%</text>
+      <text x="540" y="205" fill="#50555C" font-family="Google Sans Code, monospace" font-size="12" text-anchor="middle">50%</text>
+      <text x="685" y="205" fill="#50555C" font-family="Google Sans Code, monospace" font-size="12" text-anchor="middle">75%</text>
+      <text x="830" y="205" fill="#50555C" font-family="Google Sans Code, monospace" font-size="12" text-anchor="middle">100%</text>
+      <text x="540" y="224" fill="#50555C" font-family="Google Sans Flex, sans-serif" font-size="12" text-anchor="middle">Share of defects or failures attributed to requirements / specification</text>
+
+      <text x="238" y="45" fill="#111214" font-family="Google Sans Flex, sans-serif" font-size="13" text-anchor="end">Bell Labs &amp; IBM (inserted in RE)</text>
+      <rect x="250" y="30" width="464" height="20" fill="#2563EB"/>
+      <text x="724" y="45" fill="#1D4ED8" font-family="Google Sans Code, monospace" font-size="12" font-weight="500">80%</text>
+
+      <text x="238" y="83" fill="#111214" font-family="Google Sans Flex, sans-serif" font-size="13" text-anchor="end">ASICs (faulty on 1st fabrication)</text>
+      <rect x="250" y="68" width="290" height="20" fill="#2563EB"/>
+      <text x="550" y="83" fill="#1D4ED8" font-family="Google Sans Code, monospace" font-size="12" font-weight="500">50%</text>
+
+      <text x="238" y="121" fill="#111214" font-family="Google Sans Flex, sans-serif" font-size="13" text-anchor="end">UK HSE (specification vs. 14.7% design)</text>
+      <rect x="250" y="106" width="255.8" height="20" fill="#2563EB"/>
+      <text x="516" y="121" fill="#1D4ED8" font-family="Google Sans Code, monospace" font-size="12" font-weight="500">44.1%</text>
+
+      <text x="238" y="159" fill="#111214" font-family="Google Sans Flex, sans-serif" font-size="13" text-anchor="end">US Air Force (faulty translation; 9% fixed)</text>
+      <rect x="250" y="144" width="208.8" height="20" fill="#0F766E"/>
+      <text x="469" y="159" fill="#115E59" font-family="Google Sans Code, monospace" font-size="12" font-weight="500">36%</text>
+    </svg>
+    <figcaption>Empirical defect shares reported in Lecture 2 slides and transcript (plus Voyager/Galileo: only 3 of 197 faults were coding errors).</figcaption>
+  </figure>
+
+  <section class="sec">
+    <h2>Each lecture feeds directly into Phase I, Phase II WRS, or Assignments 1–4</h2>
+    <p class="measure">Rather than treating theory in isolation, the instructor ties nearly every lesson to a concrete team deliverable or homework assignment.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lesson</th>
+            <th>Core Topic &amp; Frameworks</th>
+            <th>Key Citations</th>
+            <th>Course Project / Assignment Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">L2</td>
+            <td>Why, What, How; 3-level hierarchy; Product vs. Project</td>
+            <td><code>[WB]</code> Fig. 1-1, pp. 19–22; Brooks (1987)</td>
+            <td>Estimate project creeping rate; Phase 2 SRS context</td>
+          </tr>
+          <tr>
+            <td class="num">L3</td>
+            <td>RE Process: Waterfall, V-Model, Spiral, Prototyping</td>
+            <td><code>[LK]</code> Ch. 2 (§2.2–2.5); <code>[WB]</code> Ch. 3, 27</td>
+            <td>Preliminary Project Plan; use Spiral RE for Phase 1 &amp; 2</td>
+          </tr>
+          <tr>
+            <td class="num">L4</td>
+            <td>Why-What-How, 4-Variable, WRSPM, GORE, Fishbone, AHP</td>
+            <td><code>[Ross77]</code>; Parnas &amp; Madey; Karlsson &amp; Ryan</td>
+            <td>Phase 1 Integrated WRS template; Coffee Machine exercise</td>
+          </tr>
+          <tr>
+            <td class="num">L5</td>
+            <td>Elicitation Issues, Requirement Qualities &amp; Techniques</td>
+            <td><code>[WB]</code> Ch. 11 (p. 204), pp. 124–142; InfoQ</td>
+            <td>WRS Section 5 backward/forward traceability</td>
+          </tr>
+          <tr>
+            <td class="num">L6</td>
+            <td>User Classes, Champions, Use Cases, Stories, Scenarios</td>
+            <td><code>[WB]</code> pp. 111–113, 149, 154, Ch. 8</td>
+            <td>Assignment 1 context; use pruned usage scenarios in project</td>
+          </tr>
+          <tr>
+            <td class="num">L7</td>
+            <td>Vision &amp; Scope, SRS Overview, 10 Visual Models</td>
+            <td><code>[WB]</code> pp. 82–98, Ch. 10, Ch. 12, App. C</td>
+            <td>Phase II Vision &amp; Scope (Option B) + problem models (no SRS)</td>
+          </tr>
+          <tr>
+            <td class="num">L8</td>
+            <td>KAOS Goal-Oriented RE &amp; Linear Temporal Logic</td>
+            <td>Dardenne et al. (1993); Reading 5</td>
+            <td>Assignment 3 (Perusall); Phase II WRS KAOS models</td>
+          </tr>
+          <tr>
+            <td class="num">L9</td>
+            <td>Data-Flow Diagrams (DFD) &amp; IDEF0 Function Modeling</td>
+            <td>NIST / ICAM (1993); SADT</td>
+            <td>Phase II process specification document in IDEF0</td>
+          </tr>
+          <tr>
+            <td class="num">L10</td>
+            <td>NFR Taxonomy, Fit Criteria &amp; NFR Framework (SIG)</td>
+            <td><code>[WB]</code> pp. 262–267; Chung et al. (2000)</td>
+            <td>Forum QA selection; model Phase II NFRs via SIG or KAOS</td>
+          </tr>
+          <tr>
+            <td class="num">L11</td>
+            <td>Version Control, Change Control Policy &amp; Impact Analysis</td>
+            <td><code>[WB]</code> Ch. 27, 28, 30; Stark et al.</td>
+            <td>Assignment 4 (change-request state chart to IDEF0)</td>
+          </tr>
+          <tr>
+            <td class="num">L12</td>
+            <td>Baselines, Attributes, Status Tracking &amp; Tracing</td>
+            <td><code>[WB]</code> pp. 465, 498–500; Fig. 27-2</td>
+            <td>Assignment 4 post-baseline changes; KAOS goal-agent tracing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Macro models separate the problem domain from the solution boundary</h2>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 2 — Why, What, How of Requirements Engineering</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1q02H6I-Ee-xRJ3JFEZGFG9dLEsYV7bgH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Slides</a>
+          <a href="https://drive.google.com/file/d/1khHaIvWyCJSLva7N7BEatP09xdBQ0Gk9/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Transcript</a>
+          <a href="https://drive.google.com/file/d/1s4LAnIU8nvcRZdwb1T7F3L6mEKdLge9o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Slides</a>
+          <a href="https://drive.google.com/file/d/1MYM1hlq9uZ8a6ywegz4EadFCoOABLbOi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>System Engineering Root:</strong> RE applies to hardware, enterprise, and software systems—asking <em>Why</em> we need it, <em>What</em> it should be like, and <em>How</em> to build it.</li>
+            <li><strong>3-Tier Hierarchy (<code>[WB]</code> Fig. 1-1):</strong> Business Requirements (Vision &amp; Scope) &rarr; User Requirements (User Req. Doc, shaped by Business Rules) &rarr; System Requirements (Functional, Quality Attributes, External Interfaces, Constraints in the SRS).</li>
+            <li><strong>Development vs. Management:</strong> Development covers elicitation, analysis, specification, and validation; Management covers baselining, change evaluation, version control, impact negotiation, traceability, and tracking.</li>
+            <li><strong>Project Types &amp; Framing:</strong> Usage-centric (customer-driven) vs. Product-centric (market-driven); moving from <em>AS-IS</em> problems to <em>TO-BE</em> objectives.</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Case Studies</h4>
+          <ul>
+            <li><strong>1-10-100 Cost Pyramid:</strong> Fixing a defect costs 0.5–1x in requirements vs. 100x in maintenance (up to a 200:1 max ratio, 14:1 average).</li>
+            <li><strong>Real-World Failures:</strong> <a href="https://www.techdirt.com/articles/20060818/1613226.shtml" target="_blank" rel="noopener noreferrer">FBI Virtual Case File</a> and <a href="http://www-users.math.umn.edu/~arnold/disasters/patriot.html" target="_blank" rel="noopener noreferrer">Patriot Missile defect</a> (<a href="https://embeddedgurus.com/barr-code/2014/03/lethal-software-defects-patriot-missile-failure/" target="_blank" rel="noopener noreferrer">Embedded Gurus</a>: 28 killed, ~100 injured after 8-hour drift).</li>
+            <li><strong>Internal vs. External View:</strong> User requirements take an external view (use cases); functional requirements specify internal developer behavior.</li>
+            <li><strong>Required Reading:</strong> Brooks (<em>No Silver Bullet</em>), Wiegers's <em>Requirement Traps</em>, and <code>[WB]</code> pp. 19–22 (6 traps, emphasizing creeping requirements).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diff-note"><strong>Cross-reference note:</strong> The transcript explicitly unpacks the tree-swing cartoon, the 14.7% UK HSE design-error figure, the 4-fold role of requirements, and product vs. project requirements, while the slides hold the exact case-study URLs and 6-trap list.</div>
+    </div>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 3 — RE Process: How</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1Uj2JVtQe2NLYd3qwvS4CP4v4NblycA0b/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides</a>
+          <a href="https://drive.google.com/file/d/17XJcDSmNpW34YOqG_YhdMvoMjpa4wk2f/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>Process Essence:</strong> Transforms inputs to outputs; the process description itself is part of the specification (<code>[LK]</code> Ch. 2, <code>[WB]</code> Ch. 3).</li>
+            <li><strong>Three Core Activities:</strong> <em>Understand</em> (elicitation/analysis), <em>Describe</em> (specification), and <em>Agree</em> (validation) connected by iterative loops.</li>
+            <li><strong><code>[WB]</code> Fig. 3-2:</strong> 17-step iterative development cycle repeated across Iterations 2, 3, ..., N.</li>
+            <li><strong>Lifecycle Models:</strong> Waterfall (static RE assumption), V-Model (links requirements directly to acceptance testing), Spiral (adds risk analysis but struggles with sudden business shifts), and Prototyping (<em>a prototype is not necessarily the final product</em>).</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Project Notes</h4>
+          <ul>
+            <li><strong>"Good" vs. "Best" Practices:</strong> RE depends on team and product context; requirements only need to be "good enough" to proceed—and no practice works with "unreasonable" (often uninformed) stakeholders.</li>
+            <li><strong>Industry Examples:</strong> <em>Inception</em> (team assembly), Nokia vs. iPhone (external shift forcing an RE restart), and <em>No Man's Sky</em> (scope/schedule mismanagement).</li>
+            <li><strong>Preliminary Project Plan:</strong> Read <code>[LK]</code> Ch. 2 (§2.2–2.5) to structure team elicitation, specification, and validation steps.</li>
+            <li><strong>Phase 1 &amp; 2 Process:</strong> Adopt an iterative/spiral RE process (Phase 1 = mock-up; Phase 2 = functional prototype demonstrating the RE process).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diff-note"><strong>Cross-reference note:</strong> The V-Model acceptance-testing link and RM database diagram are only explained verbally in the transcript; the slides list all 17 steps of Figure 3-2.</div>
+    </div>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 4 — Macro Requirements Models &amp; Problem Analysis</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1FjGBOVX21KWZvZDpv7jBVVWfvDZ3uG7F/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Slides</a>
+          <a href="https://drive.google.com/file/d/1P8pOxLggK1XhGWqNHdiWBtf1sPwNIUzX/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Transcript</a>
+          <a href="https://drive.google.com/file/d/1eTupCNU2yvgPS016ZHBOqI3gefu6OHax/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Slides</a>
+          <a href="https://drive.google.com/file/d/1lZN14B7-04bkYM1es8lAQE_xbzfplk4x/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript</a>
+          <a href="https://drive.google.com/file/d/19wD83kD0ExRo8NyHcx0lJ1fe05JsROXh/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt3 Slides</a>
+          <a href="https://drive.google.com/file/d/1-aXz-jzDT_WUhFEvFqqhZn3afPQ7WAly/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt3 Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>Why-What-How (<code>[Ross77]</code>):</strong> Enterprise context (Why), functional behavior/data (What), and global quality constraints (How).</li>
+            <li><strong>4-Variable Model (Parnas &amp; Madey):</strong> Monitored (<em>m</em>), Input (<em>i</em>), Output (<em>o</em>), Controlled (<em>c</em>) linked by <code>NAT</code>, <code>REQ</code>, <code>IN</code>, <code>OUT</code>, <code>SOF</code>.</li>
+            <li><strong>WRSPM Reference Model:</strong> World assumptions (<code>W</code>, indicative), Requirements (<code>R</code>, optative), Specification (<code>S</code>, shared phenomena only), Program (<code>P</code>), Machine (<code>M</code>), satisfying <code>S, W &#8872; R</code> and <code>P, M &#8872; S</code>.</li>
+            <li><strong>Goal-Service-Constraint &amp; Integrated Model:</strong> Adds goals, traceability, and boundary evolution to WRSPM.</li>
+            <li><strong>Problem Analysis:</strong> <code>Problem = TO-BE &minus; AS-IS</code>; Fishbone diagrams, Fault Trees (<code>AND/OR</code>), Problem Interdependency Graphs (PIG), Pareto 80/20 rule, and AHP pairwise ranking (<code>[Karlsson &amp; Ryan 1997]</code>).</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Exercises</h4>
+          <ul>
+            <li><strong>WRSPM ATM Walkthrough:</strong> <code>e<sub>h</sub></code> = card before swipe; <code>e<sub>v</sub></code> = swiping card &amp; PIN; <code>s<sub>v</sub></code> = displayed balance; <code>s<sub>h</sub></code> = internal DB fetch.</li>
+            <li><strong>Assigned vs. Unassigned:</strong> Patient monitor (4-variable forum discussion) and <strong>Coffee Machine</strong> (assigned <code>e<sub>h</sub>, e<sub>v</sub>, s<sub>v</sub>, s<sub>h</sub></code> practice) vs. Pedestrian Crossing (explicitly <em>not</em> assigned).</li>
+            <li><strong>Goal-Dependent Problems:</strong> <a href="http://www.sciencemag.org/news/2018/01/thunderstorm-triggered-asthma-attacks-put-under-microscope-australia" target="_blank" rel="noopener noreferrer">ScienceMag thunderstorm asthma</a> (hurts asthma sufferers, helps farmers); <a href="https://en.wikipedia.org/wiki/Pareto_principle" target="_blank" rel="noopener noreferrer">Pareto Principle</a>.</li>
+            <li><strong>Phase 1 WRS Template:</strong> Uses the Integrated Model (Why-What-How + WRS + Goals) alongside Fishbone and AHP to isolate the top 20% requirements.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diff-note"><strong>Cross-reference note:</strong> Minor citation discrepancy—slides cite <code>[Karlsson &amp; Ryan 1997]</code> for AHP, whereas the spoken transcript says "Carlson and Ryan in 1987." Slides also contain the full Patient Monitor <code>NAT/REQ/IN/OUT/SOF</code> solution.</div>
+    </div>
+
+    <figure>
+      <div class="fig-title">WRSPM places requirements in the environment and specifications on the shared interface</div>
+      <svg viewBox="0 0 860 150" role="img" aria-label="WRSPM Reference Model showing Environment (W, R) and System (S, P, M) meeting at shared visible phenomena ev and sv">
+        <rect x="20" y="20" width="370" height="110" fill="#F8FAFC" stroke="#111214" stroke-width="1.5"/>
+        <text x="40" y="46" fill="#111214" font-family="Google Sans Flex, sans-serif" font-size="14" font-weight="600">Environment (Problem Domain)</text>
+        <text x="40" y="72" fill="#2E3136" font-family="Google Sans Flex, sans-serif" font-size="13">W: Indicative domain assumptions</text>
+        <text x="40" y="94" fill="#1D4ED8" font-family="Google Sans Flex, sans-serif" font-size="13" font-weight="600">R: Optative requirements (S, W &#8872; R)</text>
+        <text x="40" y="116" fill="#50555C" font-family="Google Sans Code, monospace" font-size="12">Hidden: e_h (env-controlled)</text>
+
+        <rect x="390" y="20" width="120" height="110" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+        <text x="450" y="52" fill="#1D4ED8" font-family="Google Sans Flex, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Interface</text>
+        <text x="450" y="76" fill="#111214" font-family="Google Sans Code, monospace" font-size="12" text-anchor="middle">S (Spec)</text>
+        <text x="450" y="100" fill="#50555C" font-family="Google Sans Code, monospace" font-size="12" text-anchor="middle">Shared: e_v, s_v</text>
+
+        <rect x="510" y="20" width="330" height="110" fill="#F8FAFC" stroke="#111214" stroke-width="1.5"/>
+        <text x="530" y="46" fill="#111214" font-family="Google Sans Flex, sans-serif" font-size="14" font-weight="600">System (Solution Domain)</text>
+        <text x="530" y="72" fill="#2E3136" font-family="Google Sans Flex, sans-serif" font-size="13">P: Program + M: Machine</text>
+        <text x="530" y="94" fill="#115E59" font-family="Google Sans Flex, sans-serif" font-size="13" font-weight="600">Satisfaction: P, M &#8872; S</text>
+        <text x="530" y="116" fill="#50555C" font-family="Google Sans Code, monospace" font-size="12">Hidden: s_h (sys-controlled)</text>
+      </svg>
+      <figcaption>Four-designation boundary from Lecture 4 Part 2: <code>S</code> may only reference shared visible phenomena (<code>e<sub>v</sub></code>, <code>s<sub>v</sub></code>).</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>Structured elicitation and usage scenarios bridge stakeholders to Vision &amp; Scope</h2>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 5 — Requirements Elicitation &amp; Desirable Qualities</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1tVghjYWGzVNiVWap2vtfj14-JOEX35I3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Slides</a>
+          <a href="https://drive.google.com/file/d/1aCd39ILtw9gwnYIdyY2OcVpa5mhY9vXc/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Transcript</a>
+          <a href="https://drive.google.com/file/d/1xb63njkkVmwpQSreEUOE-euWLNI8U9jC/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Slides</a>
+          <a href="https://drive.google.com/file/d/1E4iGxtfkgQZ5kadFhmcRpr82aOjOToc4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>Error Benchmarks:</strong> JPL (1992): 2/3 defects from omissions; Naval Research Lab: 77% non-clerical (49% incorrect facts, 31% omission, 13% inconsistency, 5% ambiguity, 2% misplacement).</li>
+            <li><strong><code>[WB]</code> Ch. 11 Qualities (p. 204):</strong> <em>Statements</em> (Complete, Correct, Feasible, Necessary, Prioritized, Unambiguous, Verifiable) and <em>Collections</em> (Complete, Consistent, Modifiable, Traceable).</li>
+            <li><strong>Session Workflow:</strong> Prepare (scope, agenda, straw-man models) &rarr; Perform (run session, classify input, log open issues) &rarr; Follow up.</li>
+            <li><strong>8 Techniques:</strong> Facilitated (Interviews, Workshops, Focus Groups, Observation &lt;2 hrs for "say-do" gap, Questionnaires) + Independent (System, UI, Document analysis).</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Project Notes</h4>
+          <ul>
+            <li><strong>Concrete Examples:</strong> Banking app (teller holiday hours vs. 24/7 ATM access), 50% monthly creeping rate (new project in 2 months), "virtual" ambiguity, and HR re-engineering.</li>
+            <li><strong>WRS Section 5 Traceability:</strong> Replace Section 5 in the WRS template (Section 8 in WRS Sample) with backward links (goals &rarr; problems) and forward links (goals &rarr; functional objectives).</li>
+            <li><strong>Agile Traceability:</strong> <a href="https://www.infoq.com/news/2008/06/agile-traceability-matrix" target="_blank" rel="noopener noreferrer">InfoQ article</a> explains why full traceability matrices are often unnecessary in Agile.</li>
+            <li><strong>Cautions:</strong> Avoid "analysis paralysis" (<code>[WB]</code> p. 142) and requirements-vs.-design debates during elicitation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 6 — User Classes, Product Champions, Use Cases &amp; Scenarios</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1NVnbkqYRE0FNg9BUmLpCkaGgNlK4SG63/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Slides</a>
+          <a href="https://drive.google.com/file/d/1KgQWMhCPR2NFUSF_tPxKHRWvupfqOoOL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Transcript</a>
+          <a href="https://drive.google.com/file/d/1G6kO_C6BPlO1wa4eZX0ShlXc9MC-0--Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Slides</a>
+          <a href="https://drive.google.com/file/d/1YWH7O4kvNPF6xsfInKcjb0FF8Sw7ClgB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript</a>
+          <a href="https://drive.google.com/file/d/1Dmis1vSY6MMgFyzbK_Yp0Jnqm2UXVld5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt3 Slides</a>
+          <a href="https://drive.google.com/file/d/1JNNdcIYI7RRSUps4hCBp0zkHl_iISo5o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt3 Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>User Hierarchy (<code>[WB]</code> Fig. 6-1):</strong> Stakeholders &rarr; Customers &rarr; Direct/Indirect Users &rarr; User Classes (Favored, Disfavored, Ignored, Other).</li>
+            <li><strong>Product Champions (<code>[WB]</code> p. 111–113):</strong> User-community surrogates across 5 activities; watch for "yes" men, backseat drivers, and the "voiceless user class." <em>"The customer is NOT always right."</em></li>
+            <li><strong>Use Cases vs. User Stories:</strong> Both are usage-centric (best for business/web apps, less so for computation-heavy product-centric apps). "Dress" use cases (<code>[WB]</code> p. 154) only as needed.</li>
+            <li><strong>Systematic Scenarios (Meeting Scheduler):</strong> Probe with <em>What-if, Who, What-kinds-of, When, How-to</em>, then prune into <em>selected, discarded, undecided</em>.</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Case Studies</h4>
+          <ul>
+            <li><strong>3 Scenario Types:</strong> <em>As-Is</em> (re-engineering), <em>Visionary/To-Be</em> (gap from As-Is = problem), and <em>Evaluation</em> (e.g., Boston Dynamics robot tests).</li>
+            <li><strong>Real-World Examples:</strong> Netflix password-sharers &amp; CAPTCHA bots (disfavored/non-human users), Twitch streamers as game product champions, Bezos/Apple working backward from demos.</li>
+            <li><strong>1992 London Ambulance Case:</strong> <a href="https://www.independent.co.uk/life-style/ambulance-inquiry-admits-errors-a-schoolgirl-in-desperate-need-of-attention-died-on-a-day-of-1449844.html" target="_blank" rel="noopener noreferrer">The Independent inquiry</a> &amp; <code>scenario-casestudy.pdf</code>.</li>
+            <li><strong>Project Guidance:</strong> Use <strong>usage scenarios</strong> (hybrid of stories and use cases), avoid generalization in use cases, and discuss video games (usage- vs. product-centric) on the forum.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 7 — Vision &amp; Scope, SRS &amp; Visual Models</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/18gC7wm9mbwmRe8rzasSaXwZH-B0qeOmC/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Slides</a>
+          <a href="https://drive.google.com/file/d/1GaHc0SevSC_hrV43m3zdt-Jll_uBz_8Q/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Transcript</a>
+          <a href="https://drive.google.com/file/d/1VWGA8v2FlgtU1czRKeX12UOwdkdb2CtQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Slides</a>
+          <a href="https://drive.google.com/file/d/1p4hB-LdZEwKZ7xUGoO-JsGvJwrjXDf0g/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>Vision vs. Scope (Dr. Lawrence Chung):</strong> Product Vision covers the ultimate product and changes slowly; Project Scope covers the current iteration and is dynamic.</li>
+            <li><strong>Scope Tools (<code>[WB]</code> pp. 92–96):</strong> Context diagram, Ecosystem map, Feature tree (up to 3 levels), and Event list.</li>
+            <li><strong>Templates:</strong> Option B (<code>[WB]</code> p. 82 Fig. 5-3; sample App. C p. 575) with "shrink to fit" tactic; SRS covered in <code>[WB]</code> Ch. 10 (p. 190+).</li>
+            <li><strong>10 Visual Models (<code>[WB]</code> Ch. 12):</strong> DFDs, swimlanes, state-transition diagrams/tables, dialog maps, decision tables/trees, event-response tables, feature trees, use cases, activity diagrams, ERDs.</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Phase II Rules</h4>
+          <ul>
+            <li><strong>Phase II Vision &amp; Scope:</strong> Required at semester end using <strong>Option B</strong> (not RUP Option A) and a 3-level feature tree for Section 2.2.</li>
+            <li><strong>Hybrid Execution:</strong> Write Vision &amp; Scope as a traditional product (treating the final prototype as Release 1.0), but build the prototype in Agile timeboxed iterations (<code>[WB]</code> p. 98).</li>
+            <li><strong>SRS Excluded:</strong> An SRS is explicitly <em>not</em> required for Phase II.</li>
+            <li><strong>Modeling Rule:</strong> Include problem-domain models (not software design, which belongs in CptS 487) in the Phase II WRS; use verb-noun analysis for DFDs and decision trees for boolean logic (<code>[WB]</code> Table 12-2).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Goal, data-flow, and softgoal models operationalize functional and quality constraints</h2>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 8 — KAOS: Goal-Oriented Requirements Engineering</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1bUgALWCOwpPmXBjKWm_LxB5cqtdI3bL6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides</a>
+          <a href="https://drive.google.com/file/d/1MbC2m8qM8CUqaTcVWi3uXQCR_SDFk1EX/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>KAOS (Dardenne et al., 1993):</strong> First major teleological (purpose-driven) modeling language. Two steps: (1) semi-formal AND/OR goal decomposition, (2) formal Linear Temporal Logic (LTL: Liveness <code>[] (P -&gt; Q)</code> / <code>P -&gt; &lt;&gt; Q</code>; Safety <code>[] (P -&gt; ~Q)</code>).</li>
+            <li><strong>Iterative Elaboration:</strong> Refine goals via AND/OR trees, identify obstacles and conflicts, operationalize into constraints assigned to agents, and stop when every subgoal is monitorable and controllable by a single agent.</li>
+            <li><strong>Expectation vs. Requirement:</strong> Expectation = goal assigned to an <em>environment</em> agent; Requirement = goal assigned to a <em>software</em> agent.</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Project Notes</h4>
+          <ul>
+            <li><strong>LTL Timing &amp; WRSPM Link:</strong> <code>[]</code> = always, <code>&lt;&gt;</code> = eventually (covered in Week 14; Phase II focuses on Step 1). Stopping criterion mirrors WRSPM's <code>e<sub>h</sub>, e<sub>v</sub>, s<sub>h</sub>, s<sub>v</sub></code>.</li>
+            <li><strong>Reading 5 / Assignment 3:</strong> Annotate the 6-section KAOS Tutorial (elevator case study: Goal, Responsibility, Object, Operational models) on Perusall.</li>
+            <li><strong>Phase II Tools:</strong> <a href="http://www.utdallas.edu/~supakkul/tools/RE-Tools/" target="_blank" rel="noopener noreferrer">UT Dallas RE-Tools</a> (requires StarUML 1.0, not 2+) or <a href="http://www.objectiver.com/index.php?id=4" target="_blank" rel="noopener noreferrer">Objectiver</a> (30-day trial, partially French site).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 9 — Data-Flow Diagrams (DFD) &amp; IDEF0</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1WKol_WpZS2fd0whDxQKS4RtbJ1wnaEbw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Slides</a>
+          <a href="https://drive.google.com/file/d/1fXFa1IX8rTpY0CIRM1KTLuT5Sf48ObnE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Transcript</a>
+          <a href="https://drive.google.com/file/d/1KfRpNFK-cx86dmdVGgtbck3Dyiw3YmZv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Slides</a>
+          <a href="https://drive.google.com/file/d/13fscC0ucymBZ2a45t3uNp7m0HbgiXQfd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>DFD (4 Notations):</strong> External Entity (square), Process (circle/bubble), Data Flow (arrow), Data Store (double lines). Start at Level 0 (Context), balance flows across 3–7 levels (~1:5 expansion), and omit procedural logic.</li>
+            <li><strong>IDEF0 (NIST / US Air Force, 1993):</strong> Strict syntax (square boxes, 90&deg; orthogonal solid arrows). Requires Context, Viewpoint, Purpose, narrative, and glossary.</li>
+            <li><strong>ICOM Arrows:</strong> <em>Inputs</em> (left, transformed), <em>Controls</em> (top, govern), <em>Outputs</em> (right, produced), <em>Mechanisms</em> (bottom, perform). Supports branching, joining, feedback, bundling, and unbundling.</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Project Notes</h4>
+          <ul>
+            <li><strong>DFD Structural Rules:</strong> Two external entities—or an external entity and a data store—cannot connect directly without a process bubble. Refining bubbles until each does one thing enforces high cohesion.</li>
+            <li><strong>SADT &amp; Examples:</strong> IDEF0 derives from SADT; illustrated via HR hiring redesign and WSU registrar workflows.</li>
+            <li><strong>Phase II Process Spec:</strong> Model your team's RE process in IDEF0 (Purpose, Context, Viewpoint, glossary, hierarchy) using Visio or <a href="https://www.edrawsoft.com/download-edrawmax.php" target="_blank" rel="noopener noreferrer">Edraw Max Pro</a> (for semantic ICOM checks)—never MS Paint.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diff-note"><strong>Cross-reference note:</strong> IDEF0 slides label the context diagram <code>A-0</code> (and first decomposition <code>A0</code>) and include two full worked examples (<em>Acquire Materials</em> and <em>Feature Extraction</em>) not walked through in detail in the transcript, while the transcript verbally refers to the top diagram as <code>A0</code>.</div>
+    </div>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 10 — Non-Functional Requirements (NFRs) &amp; the NFR Framework</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1Z6MbcEKIqwF-YbHbXjKezuL2yX4398VG/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Slides</a>
+          <a href="https://drive.google.com/file/d/1toEJuVFQEscY9lvCE0RJpcdGFek0n_5w/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Transcript</a>
+          <a href="https://drive.google.com/file/d/1ERLR2dwrvx_ozOeBGrGgEiiFenXgWhjJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Slides</a>
+          <a href="https://drive.google.com/file/d/1PUUSXn6ajJaQZNDw2qsaP4-1BmfMt5Li/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript 01</a>
+          <a href="https://drive.google.com/file/d/1OSnxcgUcPbY4-vOTBXfTl37gMdRQ883G/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript 02</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>NFR Traits:</strong> Subjective, graded, and interacting (conflicting or synergistic). Divided into 10 External qualities (Availability, Security, Usability, etc.) and 6 Internal qualities (Modifiability, Scalability, etc.).</li>
+            <li><strong>5-Step Modeling (<code>[WB]</code> p. 263):</strong> Start with taxonomy &rarr; filter by project type (embedded, internet/corporate, desktop/mobile) &rarr; pairwise prioritize &rarr; elicit expectations &rarr; specify measurable <strong>fit criteria</strong>.</li>
+            <li><strong>Softgoal Interdependency Graph (<a href="https://www.springer.com/us/book/9780792386667" target="_blank" rel="noopener noreferrer">Chung et al., 2000</a>):</strong> Softgoals (<code>Softgoal[Topic]</code>), Operationalizing clouds (solutions), Claims (dotted), and contributions (<code>++</code> Make, <code>+</code> Help, <code>-</code> Hurt, <code>--</code> Break).</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Project Notes</h4>
+          <ul>
+            <li><strong>Analogies &amp; Asymmetry:</strong> Driving a horse vs. a car (FR without NFRs), OS security updates spawning FRs, and <em>Mission: Impossible</em> variable lighting. Pairwise trade-off matrices are asymmetric (security hurts performance more than vice versa).</li>
+            <li><strong>Elicitation Tip:</strong> Avoid jargon like "interoperability" with users; ask for concrete numbers (e.g., 3s vs. 10s) to write fit criteria.</li>
+            <li><strong>Phase II &amp; Forum:</strong> Discuss applicable quality attributes on the forum; model Phase II WRS NFRs using <strong>either</strong> the NFR Framework (SIG in RE-Tools) <strong>or</strong> KAOS.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diff-note"><strong>Cross-reference note:</strong> The final slide of Part 2 contains a full Dos &amp; Don'ts table (e.g., never promise 100% security/availability) that is only summarized in the transcript.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Modeling Approach</th>
+            <th>Primary Focus</th>
+            <th>Core Elements</th>
+            <th>Stopping / Quality Rule</th>
+            <th>Course Tool</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KAOS</strong> (L8)</td>
+            <td>Goals, agents &amp; obstacles</td>
+            <td>Goal, Agent, Expectation, Req., LTL</td>
+            <td>Monitorable &amp; controllable by 1 agent</td>
+            <td>RE-Tools / Objectiver</td>
+          </tr>
+          <tr>
+            <td><strong>DFD</strong> (L9)</td>
+            <td>Data transformation flow</td>
+            <td>Entity, Process, Flow, Data Store</td>
+            <td>1 cohesive task/bubble; balanced flows</td>
+            <td>Visio / Edraw Max</td>
+          </tr>
+          <tr>
+            <td><strong>IDEF0</strong> (L9)</td>
+            <td>Function &amp; process control</td>
+            <td>Boxes + ICOM arrows (I, C, O, M)</td>
+            <td>3–6 boxes/diagram; strict 90&deg; syntax</td>
+            <td>Visio / Edraw Max</td>
+          </tr>
+          <tr>
+            <td><strong>NFR / SIG</strong> (L10)</td>
+            <td>Quality trade-offs</td>
+            <td>Softgoal, Operationalizing, Claim</td>
+            <td>Contributions (<code>++/+/-/--</code>) &rarr; Satisficed</td>
+            <td>RE-Tools (StarUML)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Baselining, change control, and selective tracing prevent scope creep and expectation gaps</h2>
+
+    <div class="pull-quote">
+      "Skipping impact analysis doesn't change the size of the task. It just turns the size into a surprise. Software surprises are rarely good news."
+      <span class="pull-cite">&mdash; Wiegers &amp; Beatty (<code>[WB]</code> p. 285), cited in Lecture 11</span>
+    </div>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 11 — Manage Changing Requirements</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1B3A3l3yJieeOG5J270fL2BiC4XN0cd1W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides</a>
+          <a href="https://drive.google.com/file/d/1_znsmzI_2ntulGGJb-rtJDSNitiChBiL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>Version Control:</strong> Uniquely identify every version, document/communicate changes, and restrict write access (<code>[WB]</code> p. 461 <em>"It's not a bug; it's a feature"</em>).</li>
+            <li><strong>7-Rule Change Control Policy:</strong> Enforce formal process, no unapproved work beyond feasibility, Change Control Board (CCB) decides, visible database, mandatory impact analysis, full traceability, and recorded rationale.</li>
+            <li><strong>8-Step Impact Analysis:</strong> Run Figures 28-5/28-6 checklists, estimate effort (Fig. 28-7), sequence tasks, assess cost/schedule, prioritize, and report to CCB.</li>
+            <li><strong>Metrics &amp; Tools (<code>[WB]</code> Ch. 30):</strong> Track request counts, origin, and churn; distinguish RD tools (StarUML) from RM tools.</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Assignment 4</h4>
+          <ul>
+            <li><strong>Cost &amp; Scope Creep:</strong> Even rejected changes cost effort; saying "no" is the strongest defense against scope creep (alongside well-timed requirements freezing).</li>
+            <li><strong>Subversive &amp; Future Changes:</strong> Cites <code>[WB]</code> p. 472 (uncommunicated developer changes) and Stark et al. on maintenance releases; notes quantum computing breaking AES as an evolving NFR.</li>
+            <li><strong>Course Exceptions:</strong> Unlike industry, all team members get SRS write access—so write real Git/change logs instead of vague "version 1/2/3" labels.</li>
+            <li><strong>Assignment 4:</strong> Convert the change-request <strong>state transition diagram</strong> into an <strong>IDEF0</strong> diagram (mapping Inputs, Controls, Outputs, Mechanisms).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-block">
+      <div class="lecture-head">
+        <h3>Lecture 12 — Requirements Attributes, Status Tracking &amp; Tracing</h3>
+        <div class="lecture-files">
+          <a href="https://drive.google.com/file/d/1uqQF1_2d7iSy00-_HsmMWKpfFZA8GF-c/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Slides</a>
+          <a href="https://drive.google.com/file/d/105uzBFKLlNP8DzaMjuhjzsvQAa2FFC8w/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt1 Transcript</a>
+          <a href="https://drive.google.com/file/d/1VqHyEACmWq9a7SVOQPhkAyVNXJsX4fyn/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Slides</a>
+          <a href="https://drive.google.com/file/d/1_ZqQTHywZjv535dtco5c12moWZMtbTGp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript</a>
+        </div>
+      </div>
+      <div class="two-col-detail">
+        <div class="detail-col">
+          <h4>Core Frameworks (Slides)</h4>
+          <ul>
+            <li><strong>Baselines &amp; Attributes:</strong> Approved release set; model attributes like OOP class properties without attribute bloat.</li>
+            <li><strong>Status Tracking (<code>[WB]</code> p. 465, Fig. 27-2):</strong> Track categorical statuses (Proposed, Approved, Implemented, Verified, Deleted) rather than "percent complete"; retain rejected requirements.</li>
+            <li><strong>4 Tracing Directions:</strong> Forward/backward between customer needs &harr; requirements, and between requirements &harr; downstream work products.</li>
+            <li><strong>Cardinalities &amp; NFRs:</strong> 1:1, 1:Many, Many:Many; trace NFRs via proxy FRs (e.g., security via authentication FRs). Required by FAA/FDA; minimum is Business &harr; User reqs.</li>
+          </ul>
+        </div>
+        <div class="detail-col">
+          <h4>Transcript Expansions &amp; Case Studies</h4>
+          <ul>
+            <li><strong>Missed-Deadline Cases:</strong> Microsoft Office (cut/deferred features), Blizzard/StarCraft (outsourced/delayed), and Apple Maps (shipped prematurely).</li>
+            <li><strong>Why Percentages &amp; Backward Links Matter:</strong> Fig. 27-2 uses status percentages because baseline totals shift; backward work-product links explain setup scripts/test drivers to newcomers.</li>
+            <li><strong>Scale &amp; "Group Memory":</strong> Small agile teams with strong group memory can skip full matrices (unlike Boeing/SpaceX under FAA rules or 30-to-100+ page specs).</li>
+            <li><strong>Project Link:</strong> Connects post-baseline changes to Assignment 4 and expects <strong>KAOS tracing</strong> between goals and agent responsibilities.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Transcripts supply the why, while slides hold exact citations and minor discrepancies</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lecture</th>
+            <th>Added in Transcript Only</th>
+            <th>Present on Slides Only / Discrepancy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">L2</td>
+            <td>1-10-100 / 200:1 cost curve; 14.7% UK design rate; 4-fold role of requirements</td>
+            <td>Exact FBI &amp; Patriot URLs; full 6-trap list from <code>[WB]</code> pp. 19–22</td>
+          </tr>
+          <tr>
+            <td class="num">L3</td>
+            <td>V-Model test mapping; "good enough" practices; Phase 1/2 expectations</td>
+            <td>All 17 steps of <code>[WB]</code> Fig. 3-2 listed verbatim</td>
+          </tr>
+          <tr>
+            <td class="num">L4</td>
+            <td>ATM WRSPM walkthrough; Coffee Machine (assigned) vs. Pedestrian (unassigned)</td>
+            <td><em>Discrepancy:</em> Slide cites <code>[Karlsson &amp; Ryan 1997]</code>; transcript says "1987"</td>
+          </tr>
+          <tr>
+            <td class="num">L5–L7</td>
+            <td>As-Is/To-Be/Evaluation scenario defs; Phase II Option B vs. no-SRS rule</td>
+            <td>Exact <code>[WB]</code> page numbers, London Ambulance URL, 10-model Ch. 12 list</td>
+          </tr>
+          <tr>
+            <td class="num">L8–L10</td>
+            <td>LTL symbol defs &amp; Week 14 timing; asymmetric NFR matrix; no-jargon tip</td>
+            <td><em>Discrepancy:</em> IDEF0 slides label context <code>A-0</code> (transcript says <code>A0</code>); L10 Dos/Don'ts table</td>
+          </tr>
+          <tr>
+            <td class="num">L11–L12</td>
+            <td>Assignment 4 IDEF0 task; MS Office/Blizzard/Apple Maps; KAOS goal-agent tracing</td>
+            <td>7-rule Change Policy text; 8-step Impact Analysis checklists; Fig. 27-2 chart</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>References</h2>
+    <ol class="ref-list">
+      <li><a href="https://drive.google.com/drive/folders/1PoeFTpMzPKc6FTNUjRuLjyXRlylYc2wn" target="_blank" rel="noopener noreferrer">Google Drive: Lectures Parent Folder</a></li>
+      <li><a href="https://drive.google.com/file/d/1q02H6I-Ee-xRJ3JFEZGFG9dLEsYV7bgH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson2-pt1(2).pdf</a> &amp; <a href="https://drive.google.com/file/d/1khHaIvWyCJSLva7N7BEatP09xdBQ0Gk9/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson2 pt1 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1s4LAnIU8nvcRZdwb1T7F3L6mEKdLge9o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson2-pt2.pdf</a> &amp; <a href="https://drive.google.com/file/d/1MYM1hlq9uZ8a6ywegz4EadFCoOABLbOi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson2 pt2 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1Uj2JVtQe2NLYd3qwvS4CP4v4NblycA0b/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson3-reprocess.pdf</a> &amp; <a href="https://drive.google.com/file/d/17XJcDSmNpW34YOqG_YhdMvoMjpa4wk2f/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson3 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1FjGBOVX21KWZvZDpv7jBVVWfvDZ3uG7F/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson4-REQmodel.pt1.pdf</a> &amp; <a href="https://drive.google.com/file/d/1P8pOxLggK1XhGWqNHdiWBtf1sPwNIUzX/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson4 pt1 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1eTupCNU2yvgPS016ZHBOqI3gefu6OHax/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson4-REQmodel.pt2.pdf</a> &amp; <a href="https://drive.google.com/file/d/1lZN14B7-04bkYM1es8lAQE_xbzfplk4x/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson4 pt2 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/19wD83kD0ExRo8NyHcx0lJ1fe05JsROXh/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson4-REQams.pdf</a> &amp; <a href="https://drive.google.com/file/d/1-aXz-jzDT_WUhFEvFqqhZn3afPQ7WAly/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson4 pt3 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1tVghjYWGzVNiVWap2vtfj14-JOEX35I3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson5-Elicitation.pt1(2).pdf</a> &amp; <a href="https://drive.google.com/file/d/1aCd39ILtw9gwnYIdyY2OcVpa5mhY9vXc/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson5 pt1 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1xb63njkkVmwpQSreEUOE-euWLNI8U9jC/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson5-Elicitation.pt2.pdf</a> &amp; <a href="https://drive.google.com/file/d/1E4iGxtfkgQZ5kadFhmcRpr82aOjOToc4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson5 pt2 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1NVnbkqYRE0FNg9BUmLpCkaGgNlK4SG63/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson6-pt1.UserClasses.pdf</a> &amp; <a href="https://drive.google.com/file/d/1KgQWMhCPR2NFUSF_tPxKHRWvupfqOoOL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson6 pt1 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1G6kO_C6BPlO1wa4eZX0ShlXc9MC-0--Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson6-pt2.UseCase&amp;Stories.pdf</a> &amp; <a href="https://drive.google.com/file/d/1YWH7O4kvNPF6xsfInKcjb0FF8Sw7ClgB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson6 pt2 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1Dmis1vSY6MMgFyzbK_Yp0Jnqm2UXVld5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson6-pt3.Scenarios.pdf</a> &amp; <a href="https://drive.google.com/file/d/1JNNdcIYI7RRSUps4hCBp0zkHl_iISo5o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson6 pt3 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/18gC7wm9mbwmRe8rzasSaXwZH-B0qeOmC/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson7-pt1-vision&amp;scope.pdf</a> &amp; <a href="https://drive.google.com/file/d/1GaHc0SevSC_hrV43m3zdt-Jll_uBz_8Q/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson7 pt1 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1VWGA8v2FlgtU1czRKeX12UOwdkdb2CtQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson7-pt2-diagrams&amp;models(1).pdf</a> &amp; <a href="https://drive.google.com/file/d/1p4hB-LdZEwKZ7xUGoO-JsGvJwrjXDf0g/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson7 pt2 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1bUgALWCOwpPmXBjKWm_LxB5cqtdI3bL6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson8-KAOS-GORE(1).pdf</a> &amp; <a href="https://drive.google.com/file/d/1MbC2m8qM8CUqaTcVWi3uXQCR_SDFk1EX/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson8 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1WKol_WpZS2fd0whDxQKS4RtbJ1wnaEbw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson9-pt1-DFD.pdf</a> &amp; <a href="https://drive.google.com/file/d/1fXFa1IX8rTpY0CIRM1KTLuT5Sf48ObnE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson9 pt1 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1KfRpNFK-cx86dmdVGgtbck3Dyiw3YmZv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson9-pt2-IDEF0.pdf</a> &amp; <a href="https://drive.google.com/file/d/13fscC0ucymBZ2a45t3uNp7m0HbgiXQfd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson9 pt2 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1Z6MbcEKIqwF-YbHbXjKezuL2yX4398VG/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson10-pt1-NFROverview.pdf</a> &amp; <a href="https://drive.google.com/file/d/1toEJuVFQEscY9lvCE0RJpcdGFek0n_5w/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson10 pt1 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1ERLR2dwrvx_ozOeBGrGgEiiFenXgWhjJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson10-pt2-ModelingNFR.pdf</a>, <a href="https://drive.google.com/file/d/1PUUSXn6ajJaQZNDw2qsaP4-1BmfMt5Li/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript 01</a> &amp; <a href="https://drive.google.com/file/d/1OSnxcgUcPbY4-vOTBXfTl37gMdRQ883G/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Pt2 Transcript 02</a></li>
+      <li><a href="https://drive.google.com/file/d/1B3A3l3yJieeOG5J270fL2BiC4XN0cd1W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson11-ManageChangingReq.pdf</a> &amp; <a href="https://drive.google.com/file/d/1_znsmzI_2ntulGGJb-rtJDSNitiChBiL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson11 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1uqQF1_2d7iSy00-_HsmMWKpfFZA8GF-c/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson12-pt1.ReqAttr&amp;Stauts.pdf</a> &amp; <a href="https://drive.google.com/file/d/105uzBFKLlNP8DzaMjuhjzsvQAa2FFC8w/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson12 pt1 Transcript</a></li>
+      <li><a href="https://drive.google.com/file/d/1VqHyEACmWq9a7SVOQPhkAyVNXJsX4fyn/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CptS484-Lesson12-pt2.ReqTracing.pdf</a> &amp; <a href="https://drive.google.com/file/d/1_ZqQTHywZjv535dtco5c12moWZMtbTGp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Lesson12 pt2 Transcript</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
