@@ -247,7 +247,7 @@ select, input { color: var(--text); }
 .dialog-controls select { display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 8px 10px; border: 1px solid #c3cec5; border-radius: 4px; background: #f5f7f2; font-size: 12px; }
 .dialog-sources { padding-top: 4px; }
 
-/* Sync banner & Auth dialog */
+/* Sync banner & Full-screen AuthGate */
 .sync-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; padding: 15px 18px; border: 1px solid #d7c7b7; border-radius: 6px; background: #f8f2ea; }
 .sync-banner > div { display: flex; align-items: flex-start; gap: 12px; color: #7a4b33; }
 .sync-banner > div > svg { flex: none; margin-top: 2px; }
@@ -255,13 +255,23 @@ select, input { color: var(--text); }
 .sync-banner p { margin: 2px 0 0; font-size: 11px; line-height: 1.5; }
 .sync-banner-error { border-color: #dfa99f; background: #fae9e5; }
 .sync-banner-error > div { color: #9b4237; }
-.auth-dialog { width: min(460px, calc(100vw - 32px)); }
-.auth-form { display: grid; gap: 14px; margin-top: 18px; }
+.auth-screen { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--surface); }
+.auth-card { width: min(440px, 100%); padding: 34px 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-raised); box-shadow: 0 18px 50px rgba(20, 36, 40, .08); }
+.auth-card-brand { display: inline-flex; align-items: center; gap: 11px; padding: 10px 14px; border-radius: 6px; background: var(--sidebar); color: #e9ede8; margin-bottom: 22px; }
+.auth-card-brand strong { display: block; font-size: 16px; letter-spacing: .17em; line-height: 1.2; }
+.auth-card-brand small { display: block; margin-top: 3px; color: #a9bab6; font-size: 9px; letter-spacing: .12em; }
+.auth-kicker { display: inline-flex; align-items: center; gap: 6px; color: #9f513d; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.auth-card h1 { margin: 8px 0 8px; color: var(--text); font-size: 28px; line-height: 1.15; }
+.auth-card > p { margin: 0; font-size: 13px; line-height: 1.65; }
+.auth-loading { text-align: center; }
+.auth-loading .auth-card-brand { margin-bottom: 14px; }
+.auth-form { display: grid; gap: 14px; margin-top: 22px; }
 .auth-form label { display: grid; gap: 6px; color: var(--text-soft); font-size: 11px; font-weight: 700; }
 .auth-form input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #c3cec5; border-radius: 4px; background: #f8f9f5; color: var(--text); font-size: 13px; font-family: var(--sans); }
 .auth-form input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); border-color: var(--accent); }
 .auth-error { margin: 0; padding: 10px 12px; border: 1px solid #dfa99f; border-radius: 4px; background: #fae9e5; color: #9b4237; font-size: 11px; font-weight: 600; }
-.auth-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.auth-actions { margin-top: 4px; }
+.auth-actions .button { width: 100%; }
 
 /* Traceability */
 .trace-chain-section { margin-bottom: 24px; }

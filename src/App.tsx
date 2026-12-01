@@ -121,7 +121,7 @@ function ProgressBar({ value, label }: { value: number; label: string }) {
   )
 }
 
-function Overview({ taskState, user, syncStatus, navigate, onOpenSignIn }: { taskState: TaskState; user: User | null; syncStatus: SyncStatus; navigate: (view: View) => void; onOpenSignIn: () => void }) {
+function Overview({ taskState, syncStatus, navigate }: { taskState: TaskState; syncStatus: SyncStatus; navigate: (view: View) => void }) {
   const done = tasks.filter((task) => taskState[task.id]?.status === 'Done').length
   const progress = Math.round((done / tasks.length) * 100)
   return (
@@ -159,9 +159,9 @@ function Overview({ taskState, user, syncStatus, navigate, onOpenSignIn }: { tas
         </section>
         <section className="section-block progress-panel">
           <div className="section-heading"><div><span className="section-kicker">TEAM PROGRESS</span><h2>Your team’s working board.</h2></div></div>
-          <ProgressBar value={progress} label={user ? `${done} tasks done` : 'Sign in to view live progress'} />
-          <p>{user ? (syncStatus === 'error' ? 'Signed in, but Firebase could not sync task data. Check your database rules or connection.' : 'Live-synced across browsers with Firebase. Suggested coordinators are based on Phase I roles; the whole team remains responsible for coherent documents and code.') : 'Sign in with your team Firebase account to view live task progress and sync assignments across teammates.'}</p>
-          {user ? <button className="text-link" onClick={() => navigate('plan')}>Review assignments <ArrowRight size={16} /></button> : <button className="text-link" onClick={onOpenSignIn}>Sign in to sync <ArrowRight size={16} /></button>}
+          <ProgressBar value={progress} label={`${done} tasks done`} />
+          <p>{syncStatus === 'error' ? 'Signed in, but Firebase could not sync task data. Check your database rules or connection.' : 'Live-synced across browsers with Firebase. Suggested coordinators are based on Phase I roles; the whole team remains responsible for coherent documents and code.'}</p>
+          <button className="text-link" onClick={() => navigate('plan')}>Review assignments <ArrowRight size={16} /></button>
           <Citations items={[{ source: 5, page: 8 }, { source: 18, page: 4 }]} />
         </section>
       </div>
@@ -277,19 +277,11 @@ function TaskDialog({ task, state, updateTask }: { task: Task; state: TaskState;
   )
 }
 
-function SignInDialog({ open, onOpenChange, onSuccess }: { open: boolean; onOpenChange: (open: boolean) => void; onSuccess: (email: string) => void }) {
+function AuthGate({ onSuccess }: { onSuccess: (email: string) => void }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
-
-  const handleOpenChange = (nextOpen: boolean) => {
-    if (!nextOpen) {
-      setPassword('')
-      setError('')
-    }
-    onOpenChange(nextOpen)
-  }
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
@@ -302,7 +294,6 @@ function SignInDialog({ open, onOpenChange, onSuccess }: { open: boolean; onOpen
     try {
       const credential = await signInWithEmailAndPassword(auth, email.trim(), password)
       setPassword('')
-      onOpenChange(false)
       onSuccess(credential.user.email ?? email.trim())
     } catch (err) {
       setError(authErrorMessage(err))
@@ -312,31 +303,36 @@ function SignInDialog({ open, onOpenChange, onSuccess }: { open: boolean; onOpen
   }
 
   return (
-    <Dialog.Root open={open} onOpenChange={handleOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="task-dialog auth-dialog">
-          <div className="dialog-topline"><span>TEAM SYNC · FIREBASE AUTH</span><Dialog.Close className="icon-button" aria-label="Close sign in dialog"><X size={20} /></Dialog.Close></div>
-          <Dialog.Title>Team sign in</Dialog.Title>
-          <Dialog.Description>Sign in with an Email/Password account registered in Firebase Authentication to load and update shared task assignments.</Dialog.Description>
-          <form className="auth-form" onSubmit={handleSubmit}>
-            <label>
-              <span>Team email</span>
-              <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="teammate@example.com" autoComplete="email" required />
-            </label>
-            <label>
-              <span>Password</span>
-              <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter password" autoComplete="current-password" required />
-            </label>
-            {error && <p className="auth-error" role="alert">{error}</p>}
-            <div className="auth-actions">
-              <Dialog.Close asChild><button type="button" className="button secondary">Cancel</button></Dialog.Close>
-              <button type="submit" className="button primary" disabled={submitting}>{submitting ? 'Signing in…' : 'Sign in'}</button>
-            </div>
-          </form>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <div className="auth-screen">
+      <section className="auth-card" aria-labelledby="auth-gate-title">
+        <div className="auth-card-brand">
+          <span className="brand-mark">T</span>
+          <div>
+            <strong>THEIA</strong>
+            <small>CPTS 484 · PHASE II FIELD GUIDE</small>
+          </div>
+        </div>
+        <span className="auth-kicker"><Lock size={13} /> TEAM-ONLY ACCESS</span>
+        <h1 id="auth-gate-title">Sign in to THEIA Field Guide</h1>
+        <p>Team-only workspace. Sign in with your Firebase email and password to view deliverables, tasks, and sources.</p>
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <label>
+            <span>Team email</span>
+            <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="teammate@example.com" autoComplete="email" autoFocus required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter password" autoComplete="current-password" required />
+          </label>
+          {error && <p className="auth-error" role="alert">{error}</p>}
+          <div className="auth-actions">
+            <button type="submit" className="button primary" disabled={submitting}>
+              <LogIn size={16} /> {submitting ? 'Signing in…' : 'Sign in'}
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
   )
 }
 
@@ -344,20 +340,16 @@ function WorkPlan({
   taskState,
   updateTask,
   announce,
-  user,
-  authReady,
+  userEmail,
   syncStatus,
   syncError,
-  onOpenSignIn,
 }: {
   taskState: TaskState
   updateTask: (id: string, patch: Partial<{ owner: string; status: Status }>) => void
   announce: (message: string) => void
-  user: User | null
-  authReady: boolean
+  userEmail: string
   syncStatus: SyncStatus
   syncError: string
-  onOpenSignIn: () => void
 }) {
   const [query, setQuery] = useState('')
   const [deliverable, setDeliverable] = useState('all')
@@ -391,15 +383,6 @@ function WorkPlan({
         <div><span className="section-kicker">ASSIGNABLE · SEARCHABLE · LIVE TEAM SYNC</span><h1>Team work plan</h1><p>Suggested coordinators reflect existing team roles, not fixed commitments. Change them together. Dependencies are sequencing guidance; parallel work is expected.</p></div>
         <button className="button secondary" onClick={exportCsv}><Download size={16} /> Export CSV</button>
       </header>
-      {authReady && !user && (
-        <div className="sync-banner" role="region" aria-label="Team sign in prompt">
-          <div>
-            <Lock size={18} />
-            <div><strong>Read-only mode</strong><p>Sign in with your team Firebase account to view live task progress and save updates for everyone.</p></div>
-          </div>
-          <button className="button primary" onClick={onOpenSignIn}><LogIn size={16} /> Team sign in</button>
-        </div>
-      )}
       {syncStatus === 'error' && (
         <div className="sync-banner sync-banner-error" role="alert">
           <div>
@@ -437,9 +420,7 @@ function WorkPlan({
       <p className="storage-note">
         {syncStatus === 'error'
           ? <><AlertTriangle size={15} /> Sync error: {syncError || 'Check Firebase connection and rules.'}</>
-          : user
-            ? <><Cloud size={15} /> Changes sync in real time across teammates via Firebase ({user.email ?? 'signed in'}).</>
-            : <><Lock size={15} /> Signed out. Sign in with a team account to sync assignments and statuses across browsers.</>}
+          : <><Cloud size={15} /> Changes sync in real time across teammates via Firebase ({userEmail || 'signed in'}).</>}
       </p>
     </div>
   )
@@ -510,7 +491,6 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false)
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('signed-out')
   const [syncError, setSyncError] = useState('')
-  const [authDialogOpen, setAuthDialogOpen] = useState(false)
   const [notice, setNotice] = useState('')
   useEffect(() => {
     const handler = () => setView(viewFromHash())
@@ -549,7 +529,12 @@ export default function App() {
     )
     return () => unsubscribe()
   }, [user])
-  useEffect(() => { document.title = `${navItems.find((item) => item.id === view)?.label} · THEIA Phase II`; window.scrollTo({ top: 0, behavior: 'instant' }) }, [view])
+  useEffect(() => {
+    document.title = user
+      ? `${navItems.find((item) => item.id === view)?.label} · THEIA Phase II`
+      : 'Sign in · THEIA Phase II'
+    if (user) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [view, user])
   useEffect(() => {
     const handler = (event: KeyboardEvent) => { if (event.key === 'Escape') setMobileOpen(false) }
     window.addEventListener('keydown', handler)
@@ -557,11 +542,7 @@ export default function App() {
   }, [])
   const navigate = (next: View) => { window.location.hash = `/${next}`; setView(next); setMobileOpen(false) }
   const updateTask = (id: string, patch: Partial<{ owner: string; status: Status }>) => {
-    if (!user) {
-      setAuthDialogOpen(true)
-      setNotice('Sign in with your team account to update tasks.')
-      return
-    }
+    if (!user) return
     const fallbackTask = tasks.find((task) => task.id === id)
     const previous = taskState[id] ?? { owner: fallbackTask?.lead ?? 'Unassigned', status: 'Not started' as Status }
     const nextEntry = { owner: patch.owner ?? previous.owner, status: patch.status ?? previous.status }
@@ -580,7 +561,30 @@ export default function App() {
     void signOut(auth).then(() => setNotice('Signed out.'))
   }
   useEffect(() => { if (!notice) return; const timer = window.setTimeout(() => setNotice(''), 2600); return () => clearTimeout(timer) }, [notice])
+
+  if (!authReady) {
+    return (
+      <div className="auth-screen">
+        <div className="auth-card auth-loading" role="status">
+          <div className="auth-card-brand">
+            <span className="brand-mark">T</span>
+            <div>
+              <strong>THEIA</strong>
+              <small>CPTS 484 · PHASE II FIELD GUIDE</small>
+            </div>
+          </div>
+          <p>Checking team session…</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return <AuthGate onSuccess={(email) => setNotice(`Signed in as ${email}.`)} />
+  }
+
   const active = navItems.find((item) => item.id === view)!
+  const userEmail = user.email ?? 'signed in'
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -595,14 +599,8 @@ export default function App() {
           <p>Emily · Ingrid · Ian · Gage</p>
           <a href={sourceHref(5, 8)} target="_blank" rel="noreferrer">Phase I roles <ExternalLink size={13} /></a>
           <div className="sidebar-auth">
-            {user ? (
-              <>
-                <span className="sidebar-user" title={user.email ?? undefined}>{user.email ?? 'Signed in'}</span>
-                <button type="button" className="sidebar-auth-button" onClick={handleSignOut}><LogOut size={13} /> Sign out</button>
-              </>
-            ) : (
-              <button type="button" className="sidebar-auth-button" onClick={() => { setMobileOpen(false); setAuthDialogOpen(true) }}><LogIn size={13} /> Sign in to sync</button>
-            )}
+            <span className="sidebar-user" title={user.email ?? undefined}>{userEmail}</span>
+            <button type="button" className="sidebar-auth-button" onClick={handleSignOut}><LogOut size={13} /> Sign out</button>
           </div>
         </div>
       </aside>
@@ -610,30 +608,20 @@ export default function App() {
         <div className="topbar">
           <div><active.icon size={17} /><span>{active.label}</span></div>
           <div className="topbar-sync">
-            {user ? (
-              <>
-                <span className={`sync-pill ${syncStatus === 'error' ? 'error' : 'synced'}`}>
-                  {syncStatus === 'error' ? <AlertTriangle size={13} /> : <Cloud size={13} />}
-                  {syncStatus === 'connecting' ? 'Syncing…' : syncStatus === 'error' ? 'Sync error' : 'Live sync'} · {user.email}
-                </span>
-                <button type="button" className="sync-action" onClick={handleSignOut}><LogOut size={13} /> Sign out</button>
-              </>
-            ) : (
-              <>
-                <span className="sync-pill"><Lock size={13} /> Read-only</span>
-                <button type="button" className="sync-action primary" onClick={() => setAuthDialogOpen(true)}><LogIn size={13} /> Team sign in</button>
-              </>
-            )}
+            <span className={`sync-pill ${syncStatus === 'error' ? 'error' : 'synced'}`}>
+              {syncStatus === 'error' ? <AlertTriangle size={13} /> : <Cloud size={13} />}
+              {syncStatus === 'connecting' ? 'Syncing…' : syncStatus === 'error' ? 'Sync error' : 'Live sync'} · {userEmail}
+            </span>
+            <button type="button" className="sync-action" onClick={handleSignOut}><LogOut size={13} /> Sign out</button>
           </div>
         </div>
-        {view === 'overview' && <Overview taskState={taskState} user={user} syncStatus={syncStatus} navigate={navigate} onOpenSignIn={() => setAuthDialogOpen(true)} />}
+        {view === 'overview' && <Overview taskState={taskState} syncStatus={syncStatus} navigate={navigate} />}
         {view === 'deliverables' && <DeliverablesView navigate={navigate} />}
-        {view === 'plan' && <WorkPlan taskState={taskState} updateTask={updateTask} announce={setNotice} user={user} authReady={authReady} syncStatus={syncStatus} syncError={syncError} onOpenSignIn={() => setAuthDialogOpen(true)} />}
+        {view === 'plan' && <WorkPlan taskState={taskState} updateTask={updateTask} announce={setNotice} userEmail={userEmail} syncStatus={syncStatus} syncError={syncError} />}
         {view === 'traceability' && <TraceabilityView />}
         {view === 'sources' && <SourcesView />}
         <footer><span>THEIA · CPTS 484 · PHASE II</span><p>Built from the team’s local project knowledge folder. Verify current deadlines and submission instructions on Canvas.</p></footer>
       </main>
-      <SignInDialog open={authDialogOpen} onOpenChange={setAuthDialogOpen} onSuccess={(email) => setNotice(`Signed in as ${email}.`)} />
       {notice && <div className="toast" role="status"><CheckCircle2 size={18} />{notice}</div>}
     </div>
   )
